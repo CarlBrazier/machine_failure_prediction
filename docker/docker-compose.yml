@@ -1,0 +1,28 @@
+version: "3.9"
+services:
+  base:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../artifacts:/app/artifacts
+      - ../docs:/app/docs
+    command: ["train", "--config", "configs/base.yaml"]
+
+  engineered:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../artifacts:/app/artifacts
+      - ../docs:/app/docs
+    command: ["train", "--config", "configs/model_logreg_engineered.yaml"]
+
+  lgbm:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../artifacts:/app/artifacts
+      - ../docs:/app/docs
+    command: ["train", "--config", "configs/model_lgbm.yaml"]

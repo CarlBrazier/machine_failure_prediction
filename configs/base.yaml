@@ -1,0 +1,23 @@
+data:
+  csv_path: data/raw/data.csv
+  target: fail
+split:
+  test_size: 0.2
+  val_size: 0.2
+  random_state: 42
+  stratify: true
+features:
+  feature_engineering: false
+model:
+  name: logistic_regression
+  params:
+    C: 1.0
+    max_iter: 1000
+    class_weight: balanced
+training:
+  threshold: 0.5
+  threshold_mode: f1
+artifacts:
+  model_path: artifacts/models/logreg.joblib
+  metrics_path: artifacts/metrics/logreg_val.json
+  report_path: docs/results_logreg.md

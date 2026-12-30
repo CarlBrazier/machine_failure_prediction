@@ -1,0 +1,28 @@
+data:
+  csv_path: data/raw/data.csv
+  target: fail
+split:
+  test_size: 0.2
+  val_size: 0.2
+  random_state: 42
+  stratify: true
+features:
+  feature_engineering: false
+model:
+  name: lightgbm
+  params:
+    n_estimators: 500
+    learning_rate: 0.05
+    num_leaves: 31
+    subsample: 0.8
+    colsample_bytree: 0.8
+    class_weight: balanced
+    random_state: 42
+    verbose: -1
+training:
+  threshold: 0.5
+  threshold_mode: f1
+artifacts:
+  model_path: artifacts/models/lgbm.joblib
+  metrics_path: artifacts/metrics/lgbm_val.json
+  report_path: docs/results_lgbm.md
